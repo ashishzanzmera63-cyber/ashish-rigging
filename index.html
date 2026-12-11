@@ -171,6 +171,39 @@
       display: none !important;
     }
 
+    .video-controls {
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      z-index: 4;
+      display: flex;
+      gap: 10px;
+    }
+
+    .video-control-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 13px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 8px;
+      background: rgba(18, 18, 18, 0.78);
+      color: #FFFFFF;
+      font: 600 0.85rem 'Inter', sans-serif;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+
+    .video-control-btn:hover {
+      background: rgba(70, 70, 70, 0.9);
+    }
+
+    .video-control-btn:focus-visible {
+      outline: 2px solid #FFFFFF;
+      outline-offset: 3px;
+    }
+
     .video-caption {
       position: absolute;
       right: 24px;
@@ -464,6 +497,177 @@
         height: 190px;
       }
     }
+
+
+    /* ================= MOBILE RESPONSIVE LAYOUT ================= */
+    /* Keep the desktop design untouched; adapt spacing and card grids on smaller screens. */
+    @media (max-width: 960px) {
+      #page1 {
+        min-height: 100vh;
+        min-height: 100svh;
+      }
+
+      .top-header {
+        padding: 16px 12px 14px;
+      }
+
+      .top-header h1 {
+        font-size: clamp(1.35rem, 5.8vw, 2.2rem);
+        overflow-wrap: anywhere;
+      }
+
+      .top-header p {
+        font-size: clamp(0.9rem, 3.5vw, 1.25rem);
+      }
+
+      .video-stage {
+        padding: 16px;
+      }
+
+      .video-frame {
+        width: 100%;
+        max-width: 100%;
+        border-radius: 12px;
+      }
+
+      .video-caption {
+        right: 12px;
+        bottom: 12px;
+      }
+
+      .video-caption h2 {
+        font-size: clamp(0.95rem, 3.8vw, 1.5rem);
+      }
+
+      .video-caption span {
+        font-size: clamp(0.62rem, 2.5vw, 0.8rem);
+      }
+
+      .video-controls {
+        left: 10px;
+        bottom: 10px;
+        gap: 6px;
+      }
+
+      .video-control-btn {
+        padding: 7px 9px;
+        gap: 5px;
+        font-size: 0.72rem;
+      }
+
+      .bottom-footer {
+        padding: 12px 12px 18px;
+      }
+
+      .contact-wrap {
+        max-width: 100%;
+        gap: 8px;
+      }
+
+      .contact-text {
+        font-size: clamp(0.72rem, 2.8vw, 0.95rem);
+        overflow-wrap: anywhere;
+      }
+
+      /* Keep the portfolio's gallery feel instead of turning every photo into a full-width row. */
+      #page2 {
+        overflow: visible;
+      }
+
+      .showcase-container {
+        justify-content: flex-start;
+        padding: 14px 12px 18px;
+        gap: 14px;
+      }
+
+      .row-top {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 10px;
+      }
+
+      .row-bottom {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .rig-title {
+        font-size: clamp(0.78rem, 2.6vw, 1rem);
+        gap: 4px;
+        flex-wrap: wrap;
+      }
+
+      .rig-title svg {
+        width: 16px;
+        height: 16px;
+        flex: 0 0 auto;
+      }
+
+      .rig-desc {
+        font-size: clamp(0.68rem, 2.2vw, 0.82rem);
+        line-height: 1.35;
+      }
+
+      .rig-card-wide {
+        grid-template-columns: 1fr;
+        min-height: 0;
+      }
+
+      .rig-card-wide .wide-img {
+        height: 112px;
+      }
+
+      .rig-card-wide .wide-content {
+        padding: 10px;
+      }
+
+      .page3-main {
+        width: 100%;
+        gap: 24px;
+        padding: 64px 16px 32px;
+      }
+
+      .dp-frame {
+        width: min(100%, 360px);
+      }
+
+      .details-column {
+        gap: 22px;
+      }
+
+      .detail-block h3 {
+        letter-spacing: 3px;
+      }
+
+      .detail-block p,
+      .detail-block a {
+        overflow-wrap: anywhere;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .row-top,
+      .row-bottom {
+        column-gap: 8px;
+      }
+
+      .showcase-container {
+        padding-left: 9px;
+        padding-right: 9px;
+      }
+
+      .rig-card-wide .wide-img {
+        height: 96px;
+      }
+
+      .rig-card-wide .wide-content {
+        padding: 8px;
+      }
+
+      .video-control-btn {
+        padding: 6px 7px;
+        font-size: 0.68rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -481,6 +685,17 @@
           <source src="Demo_reels.mp4" type="video/mp4" />
           Your browser does not support HTML5 video.
         </video>
+
+        <div class="video-controls">
+          <button type="button" class="video-control-btn" id="videoPlayBtn" aria-label="Pause video">
+            <span id="videoPlayIcon" aria-hidden="true">❚❚</span>
+            <span id="videoPlayText">Pause</span>
+          </button>
+          <button type="button" class="video-control-btn" id="videoMuteBtn" aria-label="Mute video">
+            <span id="videoMuteIcon" aria-hidden="true">🔊</span>
+            <span id="videoMuteText">Mute</span>
+          </button>
+        </div>
 
         <div class="video-caption">
           <h2>Rigging Demo Reel</h2>
@@ -655,7 +870,41 @@
   <script>
     const page1 = document.getElementById('page1');
     const video = document.getElementById('demoReelVideo');
+    const playBtn = document.getElementById('videoPlayBtn');
+    const playIcon = document.getElementById('videoPlayIcon');
+    const playText = document.getElementById('videoPlayText');
+    const muteBtn = document.getElementById('videoMuteBtn');
+    const muteIcon = document.getElementById('videoMuteIcon');
+    const muteText = document.getElementById('videoMuteText');
     video.muted = false;
+
+    function updateVideoButtons() {
+      playIcon.textContent = video.paused ? '▶' : '❚❚';
+      playText.textContent = video.paused ? 'Play' : 'Pause';
+      playBtn.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
+
+      muteIcon.textContent = video.muted ? '🔇' : '🔊';
+      muteText.textContent = video.muted ? 'Unmute' : 'Mute';
+      muteBtn.setAttribute('aria-label', video.muted ? 'Unmute video' : 'Mute video');
+    }
+
+    playBtn.addEventListener('click', () => {
+      if (video.paused) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+
+    muteBtn.addEventListener('click', () => {
+      video.muted = !video.muted;
+      updateVideoButtons();
+    });
+
+    video.addEventListener('play', updateVideoButtons);
+    video.addEventListener('pause', updateVideoButtons);
+    video.addEventListener('volumechange', updateVideoButtons);
+    updateVideoButtons();
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -669,7 +918,9 @@
 
     observer.observe(page1);
 
-    document.addEventListener('click', () => {
+    document.addEventListener('click', (event) => {
+      if (event.target.closest('.video-controls')) return;
+
       if (!video.paused && video.muted) {
         video.muted = false;
       }
@@ -680,4 +931,3 @@
   </script>
 </body>
 </html>
-```[cite: 7]
